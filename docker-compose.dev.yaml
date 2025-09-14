@@ -1,0 +1,30 @@
+services:
+  order-service:
+    build:
+      context: ./order-service
+      target: development
+    volumes:
+      - ./order-service/src:/app/src
+      - ./order-service/package.json:/app/package.json
+      - order_node_modules:/app/node_modules
+    environment:
+      - NODE_ENV=development
+      - LOG_LEVEL=debug
+    command: npm run dev
+
+  notification-service:
+    build:
+      context: ./notification-service
+      target: development
+    volumes:
+      - ./notification-service/src:/app/src
+      - ./notification-service/package.json:/app/package.json
+      - notification_node_modules:/app/node_modules
+    environment:
+      - NODE_ENV=development
+      - LOG_LEVEL=debug
+    command: npm run dev
+
+volumes:
+  order_node_modules:
+  notification_node_modules:
